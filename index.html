@@ -17,6 +17,10 @@
 </head>
 <body>
 <a class="skip" href="#main">לדלג לתוכן</a>
+<dialog class="film" aria-label="סרטון הפתיחה של תל־רוח">
+  <video playsinline></video>
+  <div class="film-bar"><button class="go small" data-sound hidden>להפעיל קול</button><button class="quiet" data-close>לדלג</button></div>
+</dialog>
 <header class="bar">
   <a class="mark" href="#top">תל־רוח</a>
   <nav aria-label="באתר"><a href="#day">העולם</a><a href="#campaign">המערכה</a><a href="#machines">הכלים</a><a href="#modes">המצבים</a><a href="#ring">העיגול</a></nav>
@@ -31,7 +35,7 @@
       <div class="hero-text">
         <h1>תל־רוח</h1>
         <p>משחק יריות בעולם פתוח שרץ בדפדפן. לא מתקינים כלום, פשוט נכנסים.</p>
-        <a class="go" data-play href="#enter">איך נכנסים</a>
+        <div class="hero-do"><a class="go" data-play href="#enter">איך נכנסים</a><button class="quiet" data-film hidden>לצפות בסרטון</button></div>
       </div>
       <div class="heli" aria-hidden="true"><img src="img/peten.webp" alt="" width="1800" height="750"></div>
       <canvas class="dust" aria-hidden="true"></canvas>
