@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תל־רוח: משחק יריות בעולם פתוח, בדפדפן</title>
+<meta name="description" content="תל־רוח הוא משחק יריות מגוף ראשון שרץ בדפדפן בלי התקנה. עולם פתוח, 41 משימות, טנקים, מסוקים וקרבות של עד 24 לוחמים.">
+<meta property="og:title" content="תל־רוח">
+<meta property="og:description" content="משחק יריות בעולם פתוח שרץ בדפדפן. בלי התקנה.">
+<meta property="og:image" content="https://matancohen9895.github.io/tel-ruach-site/img/hero.webp">
+<meta name="theme-color" content="#131a19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131a19'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ff7355' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f0a94a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/karantina-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">לדלג לתוכן</a>
+<header class="bar">
+  <a class="mark" href="#top">תל־רוח</a>
+  <nav aria-label="באתר"><a href="#day">העולם</a><a href="#campaign">המערכה</a><a href="#machines">הכלים</a><a href="#modes">המצבים</a><a href="#ring">העיגול</a></nav>
+  <a class="go small" data-play href="#enter">איך נכנסים</a>
+</header>
+
+<main id="main">
+  <section class="hero track" id="top" data-track="hero">
+    <div class="stick">
+      <img class="hero-back" src="img/hero.webp" width="1672" height="941" alt="ארבעה לוחמים בגבם אלינו יורדים אל עיירה מדברית בשקיעה" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="hero-text">
+        <h1>תל־רוח</h1>
+        <p>משחק יריות בעולם פתוח שרץ בדפדפן. לא מתקינים כלום, פשוט נכנסים.</p>
+        <a class="go" data-play href="#enter">איך נכנסים</a>
+      </div>
+      <div class="heli" aria-hidden="true"><img src="img/peten.webp" alt="" width="1800" height="750"></div>
+      <canvas class="dust" aria-hidden="true"></canvas>
+      <div class="hero-front" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="day track" id="day" data-track="day">
+    <div class="stick">
+      <div class="hours">
+        <img src="img/h06.webp" width="1920" height="1080" alt="העיירה תל־רוח בזריחה, עטופה באובך" loading="lazy">
+        <img src="img/h12.webp" width="1920" height="1080" alt="אותה עיירה בצהריים" loading="lazy">
+        <img src="img/h18.webp" width="1920" height="1080" alt="אותה עיירה לפני השקיעה" loading="lazy">
+        <img src="img/h23.webp" width="1920" height="1080" alt="אותה עיירה בלילה" loading="lazy">
+      </div>
+      <div class="day-text">
+        <h2>אותו מקום, יום שלם</h2>
+        <p class="clock" aria-hidden="true" dir="ltr">06:24</p>
+        <p>השמש זזה בזמן שאתם משחקים. בצהריים רואים אתכם מרחוק, ובלילה נשארים פנס, ראיית לילה ומה ששומעים.</p>
+        <p class="note">תמונות המקומות באתר צולמו בתוך המשחק, והכלים הם הדגמים שלו. תמונת הפתיחה ותמונות המשימות מאוירות.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="campaign" id="campaign">
+    <div class="campaign-head">
+      <h2>לוקחים את הגזרה בחזרה</h2>
+      <p>מיליציית הצל השחור השתלטה על גזרת חרמש. אתם יוצאים עם חוליה אל מפה של קילומטר וחצי על קילומטר וחצי, ומשחררים אותה מקום אחר מקום. 41 משימות עם תדריכים מוקלטים, ואפשר לחזור לכל אחת מהן.</p>
+    </div>
+    <figure class="art wide"><img src="img/steel_wings.webp" width="1672" height="941" alt="מסוק קרב טס נמוך מעל גבעות, ועשן עולה מאחור" loading="lazy"><figcaption><h3>כנפי פלדה</h3><p>ממריאים בפתן, משמידים שיירה ונשארים נמוך כשנועלים עליכם.</p></figcaption></figure>
+    <figure class="art"><img src="img/dark_hour.webp" width="1672" height="941" alt="לוחמים נכנסים בלילה דרך גדר של תחנת כוח" loading="lazy"><figcaption><h3>שעת חושך</h3><p>מנתקים את תחנת הכוח, ומחזיקים בה עד שהמסוק נוחת.</p></figcaption></figure>
+    <figure class="art late"><img src="img/old_stones.webp" width="1672" height="941" alt="לוחמים מלווים שבויים בין עמודי עיר עתיקה" loading="lazy"><figcaption><h3>אבנים עתיקות</h3><p>שלושה שבויים, עיר עתיקה ודרך אחת החוצה.</p></figcaption></figure>
+  </section>
+
+  <section class="machines track" id="machines" data-track="machines">
+    <div class="stick">
+      <div class="machines-head"><h2>נוהגים, יורים, ממריאים</h2><p>לכל כלי יש משקל, מתלים ואחיזה אחרת בכביש, בחול ובסלע. כאן הם עומדים זה ליד זה, בערך לפי הגודל.</p></div>
+      <div class="lane" tabindex="0" role="region" aria-label="הכלים במשחק">
+        <ul class="row">
+          <li style="--m:2.2"><img src="img/atv.webp" alt="" loading="lazy"><h3>טרקטורון</h3><p>קטן, מהיר ובלי שום מיגון</p></li>
+          <li style="--m:4.3"><img src="img/jeep.webp" alt="" loading="lazy"><h3>סופה</h3><p>ג׳יפ פתוח עם מקלע</p></li>
+          <li style="--m:5.1"><img src="img/hummer.webp" alt="" loading="lazy"><h3>האמר</h3><p>ממוגן, עם מקלע על הגג</p></li>
+          <li style="--m:7.5"><img src="img/namer.webp" alt="" loading="lazy"><h3>נמ״ר</h3><p>הכלי הכי עמיד בגזרה</p></li>
+          <li style="--m:7.6"><img src="img/merkava.webp" alt="" loading="lazy"><h3>מרכבה</h3><p>תותח, מקלע וחזית שסופגת כמעט הכול</p></li>
+          <li style="--m:13"><img src="img/peten.webp" alt="" loading="lazy"><h3>פתן</h3><p>מסוק קרב עם תותח גחון ו־14 רקטות</p></li>
+          <li style="--m:13"><img src="img/heli_transport.webp" alt="" loading="lazy"><h3>ינשוף</h3><p>מסוק הובלה עם מקלע בדלת</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="modes" id="modes">
+    <h2>13 דרכים להילחם עם חברים</h2>
+    <p class="modes-lead">פותחים חדר, שולחים קישור, ובוטים ממלאים את המקומות עד שכולם מגיעים. רוצים רק חברים? נועלים בסיסמה.</p>
+    <div class="modes-big">
+      <div><h3>האחרון ששורד</h3><p>צונחים עם אקדח, אוספים ציוד ונשארים בתוך העיגול. עד 24 לוחמים, לבד או בזוגות, בקרב של עד חצי שעה.</p></div>
+      <div><h3>כיבוש</h3><p>חמישה מקומות על שדה קרב גדול, עם טנקים ומסוקים. מי שמחזיק פחות מאבד תגבורות.</p></div>
+      <div><h3>פריצה</h3><p>התוקפים כובשים גזרה אחר גזרה, ואז מתחלפים.</p></div>
+    </div>
+    <ul class="modes-rest"><li>אחד על אחד</li><li>קרב קבוצות</li><li>כולם נגד כולם</li><li>ניטרול פצצה</li><li>כיבוש שטחים</li><li>תפוס את הדגל</li><li>סולם הנשקים</li><li>המוקד</li><li>הגנה משותפת</li><li>פשיטה משותפת</li></ul>
+  </section>
+
+  <section class="ring track" id="ring" data-track="ring" aria-label="העיגול נסגר">
+    <div class="stick">
+      <div class="land" aria-hidden="true"><img src="img/map.webp" alt="" width="1536" height="1536" loading="lazy"></div>
+      <svg class="lines" aria-hidden="true"><path class="out"/><circle class="edge"/><circle class="next"/></svg>
+      <div class="ring-open"><h2>העיגול נסגר</h2><p>הקו המקווקו מראה לאן. ככה זה גם בקרב.</p></div>
+      <article class="stop" data-u="33.07" data-v="34.7"><img src="img/canyon.webp" width="1920" height="1080" alt="ערוץ צר ועמוק חצוב במדבר" loading="lazy"><div><h3>נחל צפע</h3><p>ערוץ צר בסלע. מי שלמעלה שולט במי שלמטה.</p></div></article>
+      <article class="stop" data-u="14.84" data-v="20.7"><img src="img/ruins.webp" width="1920" height="1080" alt="חומות של עיר עתיקה ומגדל שמירה" loading="lazy"><div><h3>העתיקות</h3><p>חומות של עיר עתיקה, ובור מים שיורדים אליו.</p></div></article>
+      <article class="stop" data-u="83.85" data-v="16.15"><img src="img/power.webp" width="1920" height="1080" alt="תחנת כוח עם מגדלי קירור באור אחרון" loading="lazy"><div><h3>תחנת הכוח</h3><p>חצר מתח, מגדלי קירור ומסוק שמחכה לכם.</p></div></article>
+      <article class="stop" data-u="84.1" data-v="81.4"><img src="img/factory.webp" width="1920" height="1080" alt="מפעל עם מכלים וארובות מוקף חומה" loading="lazy"><div><h3>המפעל</h3><p>מכלים, ארובות והרבה פינות להתחבא בהן.</p></div></article>
+      <article class="stop last" data-u="47.4" data-v="54.56"><img src="img/street.webp" width="1920" height="1080" alt="רחוב בתל־רוח באור אחר הצהריים" loading="lazy"><div><h3>נשאר רק מקום אחד</h3><p>תל־רוח מחכה.</p><a class="go" data-play href="#enter">איך נכנסים</a></div></article>
+    </div>
+  </section>
+
+  <section class="enter" id="enter">
+    <div>
+      <h2>איך נכנסים</h2>
+      <ol>
+        <li><strong>פותחים את הקישור</strong> שקיבלתם ממי שמארח את המשחק. אין חשבון ואין התקנה.</li>
+        <li><strong>במחשב, ב־Chrome או ב־Edge.</strong> עם עכבר ומקלדת או עם שלט. חמש רמות גרפיקה, גם למחשב חלש.</li>
+        <li><strong>בוחרים מערכה או מולטיפלייר.</strong> לפני הקרב הראשון יורדים כ־74 מגה, ובפעם הבאה כמעט כלום.</li>
+      </ol>
+      <a class="go only-here" data-play href="#enter" hidden>לשחק עכשיו</a>
+    </div>
+    <dl class="keys">
+      <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>ללכת</dd></div>
+      <div><dt><kbd>Shift</kbd></dt><dd>לרוץ</dd></div>
+      <div><dt><kbd>R</kbd></dt><dd>לטעון</dd></div>
+      <div><dt><kbd>F</kbd></dt><dd>להיכנס לרכב</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>המפה</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <p class="by">פותח ע״י מתן כהן</p>
+  <p>הסיפור, המקומות והמיליציה בדיוניים. המשחק אינו מוצר רשמי של צה״ל ואינו קשור אליו.</p>
+</footer>
+</body>
+</html>
