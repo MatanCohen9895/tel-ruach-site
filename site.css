@@ -50,6 +50,7 @@ ul, ol { list-style: none; padding: 0; }
 .quiet:hover { background: var(--shade); }
 .film .go { border: 0; cursor: pointer; }
 .film .quiet { margin-left: auto; }
+.film [data-start] { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; }
 .watching { overflow: hidden; }
 .watching .heli img { animation-play-state: paused; }
 .hero-do { display: flex; flex-wrap: wrap; gap: 1rem; align-items: stretch; }

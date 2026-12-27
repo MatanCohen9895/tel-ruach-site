@@ -18,7 +18,8 @@
 <body>
 <a class="skip" href="#main">לדלג לתוכן</a>
 <dialog class="film" aria-label="סרטון הפתיחה של תל־רוח">
-  <video playsinline></video>
+  <video playsinline muted preload="none" poster="img/hero.webp"></video>
+  <button class="go" data-start hidden>לנגן את הסרטון</button>
   <div class="film-bar"><button class="go small" data-sound hidden>להפעיל קול</button><button class="quiet" data-close>לדלג</button></div>
 </dialog>
 <header class="bar">

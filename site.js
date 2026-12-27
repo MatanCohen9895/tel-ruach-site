@@ -7,26 +7,25 @@ const soft = (t) => t * t * (3 - 2 * t), part = (p, a, b) => soft(clamp((p - a) 
 // Next to the game itself (the game's server hands this page out under /site/) the buttons start it.
 if (/\/site\/(index\.html)?$/.test(location.pathname)) for (const a of all('[data-play]')) { a.href = '../'; a.textContent = 'לשחק עכשיו'; a.hidden = false; }
 
-// The film opens the page. Without a click a browser plays it only in silence, so the sound has a button that starts it over.
-const film = $('.film'), reel = $('video', film), sound = $('[data-sound]', film), again = $('[data-film]'), STUCK_MS = 8000;
-let filmWatch = 0;
-function showFilm() {
-  let seen = -1, movedAt = performance.now();
-  reel.src = 'intro.mp4'; reel.muted = false; sound.hidden = true;
-  film.showModal(); document.documentElement.classList.add('watching');
-  reel.play().catch((e) => { if (e.name !== 'NotAllowedError') return; reel.muted = true; sound.hidden = false; sound.focus(); reel.play().catch(() => film.close()); });
-  filmWatch = setInterval(() => {
-    if (reel.currentTime !== seen || document.hidden) { seen = reel.currentTime; movedAt = performance.now(); }
-    if (performance.now() - movedAt > STUCK_MS) film.close();
-  }, 500);
+// The film opens the page, silent because phones and browsers refuse sound before the first touch.
+// Where it may not start by itself at all (battery or data saving, less motion) it waits behind a button.
+const film = $('.film'), reel = $('video', film), start = $('[data-start]', film), sound = $('[data-sound]', film), again = $('[data-film]');
+const saving = still || !!navigator.connection?.saveData;
+function openFilm() { reel.src = 'intro.mp4'; film.showModal(); document.documentElement.classList.add('watching'); }
+function waitForTouch() { sound.hidden = true; start.hidden = false; start.focus(); }
+function play(loud) {
+  start.hidden = true; sound.hidden = loud; reel.muted = !loud;
+  $(loud ? '[data-close]' : '[data-sound]', film).focus();
+  reel.play().catch((e) => { if (e.name === 'NotAllowedError') waitForTouch(); });
 }
-film.addEventListener('close', () => { clearInterval(filmWatch); reel.pause(); reel.removeAttribute('src'); reel.load(); document.documentElement.classList.remove('watching'); });
+film.addEventListener('close', () => { reel.pause(); reel.removeAttribute('src'); reel.load(); document.documentElement.classList.remove('watching'); });
 reel.addEventListener('ended', () => film.close());
 reel.addEventListener('error', () => { if (film.open) film.close(); });
-sound.addEventListener('click', () => { reel.muted = false; reel.currentTime = 0; sound.hidden = true; $('[data-close]', film).focus(); });
+start.addEventListener('click', () => play(true));
+sound.addEventListener('click', () => { reel.currentTime = 0; play(true); });
 $('[data-close]', film).addEventListener('click', () => film.close());
-again.hidden = false; again.addEventListener('click', showFilm);
-if (!still && !location.hash && !navigator.connection?.saveData) showFilm();
+again.hidden = false; again.addEventListener('click', () => { openFilm(); play(true); });
+if (!location.hash) { openFilm(); if (saving) waitForTouch(); else play(false); }
 
 const HOURS = [6.4, 12, 18.2, 23], METRES = 768 * 2;
 const hours = all('.hours img'), clock = $('.clock'), row = $('.row'), lane = $('.lane');
