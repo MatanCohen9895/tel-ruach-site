@@ -212,6 +212,9 @@ html:not(.moving) .ring-open p { display: none; }
 .fresh dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem clamp(2rem, 4vw, 4rem); }
 .fresh dt { font: 700 clamp(1.9rem, 2.6vw, 2.5rem)/.95 Karantina, Plex, sans-serif; }
 .fresh dd { margin: .5rem 0 0; max-width: 26em; }
+.arsenal { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(42%, 13rem), 1fr)); gap: 2.5rem clamp(1rem, 3vw, 3rem); }
+.arsenal img { width: 100%; height: auto; }
+.arsenal span { display: block; margin-top: .4rem; font: 700 1.7rem/1 Karantina, Plex, sans-serif; text-align: center; }
 
 /* The way in */
 .enter { padding: clamp(5rem, 11vw, 9rem) var(--pad); display: grid; grid-template-columns: 1.6fr 1fr; gap: 4rem clamp(3rem, 8vw, 8rem); align-items: end; }

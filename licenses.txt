@@ -7,6 +7,10 @@ Models, surfaces, skies and motion from Poly Haven, MakeHuman / MPFB, Quaternius
 OpenGameArt are used under CC0 1.0. Sound effects from the Sonniss GDC bundle are licensed
 for use inside the game only and may not be extracted or passed on.
 
+Ten of the weapon models (P90, MP7, MP5, SCAR 17, M16, AWP, M249, Desert Eagle, Beretta 92,
+Colt 1911) are by Vano - Forma, https://forma-vano-studio.vano30p.chatgpt.site, used with
+credit as the site asks.
+
 ================================================================================
 three 0.187.0
 ================================================================================
