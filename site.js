@@ -4,8 +4,10 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
 const soft = (t) => t * t * (3 - 2 * t), part = (p, a, b) => soft(clamp((p - a) / (b - a)));
 
-// Next to the game itself (the game's server hands this page out under /site/) the buttons start it.
-if (/\/site\/(index\.html)?$/.test(location.pathname)) for (const a of all('[data-play]')) { a.href = '../'; a.textContent = 'לשחק עכשיו'; a.hidden = false; }
+// The buttons start the game: the one beside this page when a game server hands it out under /site/, else the permanent server.
+// The game needs a computer, so on a phone they go on leading to how to get in.
+const game = /\/site\/(index\.html)?$/.test(location.pathname) ? '../' : 'https://tel-ruach.84-13-76-178.sslip.io/';
+if (!matchMedia('(hover: none) and (pointer: coarse)').matches) for (const a of all('[data-play]')) { a.href = game; a.textContent = 'לשחק עכשיו'; a.hidden = false; }
 
 // The film opens the page, silent because phones and browsers refuse sound before the first touch.
 // Where it may not start by itself at all (battery or data saving, less motion) it waits behind a button.
