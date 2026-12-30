@@ -12,14 +12,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131a19'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ff7355' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f0a94a'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/karantina-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/hero.webp" as="image">
-<link rel="stylesheet" href="site.css?v=1.6">
-<script src="site.js?v=1.6" defer></script>
+<link rel="stylesheet" href="site.css?v=1.7">
+<script src="site.js?v=1.7" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">לדלג לתוכן</a>
 <dialog class="film" aria-label="סרטון הפתיחה של תל־רוח">
   <video playsinline muted preload="none" poster="img/hero.webp"></video>
   <button class="go" data-start hidden>לנגן את הסרטון</button>
+  <p class="film-note">במשחק יש אלימות מלחמתית ודם. מומלץ מגיל 16 ומעלה.</p>
   <div class="film-bar"><button class="go small" data-sound hidden>להפעיל קול</button><button class="quiet" data-close>לדלג</button></div>
 </dialog>
 <header class="bar">
@@ -36,7 +37,7 @@
       <div class="hero-text">
         <h1>תל־רוח</h1>
         <p>משחק יריות בעולם פתוח שרץ בדפדפן. לא מתקינים כלום, פשוט נכנסים.</p>
-        <div class="hero-do"><a class="go" data-play href="#enter">איך נכנסים</a><button class="quiet" data-film hidden>לצפות בסרטון</button><a class="quiet" href="#fresh">מה חדש ב־1.6</a></div>
+        <div class="hero-do"><a class="go" data-play href="#enter">איך נכנסים</a><button class="quiet" data-film hidden>לצפות בסרטון</button><a class="quiet" href="#fresh">מה חדש ב־1.7</a></div>
       </div>
       <div class="heli" aria-hidden="true"><img src="img/peten.webp" alt="" width="1800" height="750"></div>
       <canvas class="dust" aria-hidden="true"></canvas>
@@ -175,16 +176,16 @@
   </section>
 
   <section class="fresh" id="fresh">
-    <h2>מה חדש ב־1.6</h2>
+    <h2>מה חדש ב־1.7</h2>
     <dl>
+      <div><dt>ירי מהרכבים</dt><dd>להבה, עשן, תרמילים ונותבים שמרגישים בהאמר, בטנק ובמסוק.</dd></div>
+      <div><dt>שלדים שרופים</dt><dd>משאיות, מכליות וטנדרים חלודים ומפויחים, בכל המפה.</dd></div>
+      <div><dt>טעינה עם אחוזים</dt><dd>רואים כמה ירד וכמה זמן נשאר.</dd></div>
       <div><dt>טעינה</dt><dd>מחסניות נופלות, ידיים שדורכות, ובריח שמופעל אחרי כל ירייה ברובי הצלפים הידניים.</dd></div>
       <div><dt>פגיעות</dt><dd>יותר דם, מכת קת עם משקל, ודם על המסך בצד שממנו נפגעתם.</dd></div>
       <div><dt>משקפת</dt><dd>מקש K, הגדלה עד פי 16 ומד טווח.</dd></div>
-      <div><dt>כוונות</dt><dd>סימון אחר לכל רובה צלפים, וכוונת עם זום בחנות.</dd></div>
       <div><dt>נשקים ב־1 עד 4</dt><dd>כל נשק שאתם נושאים, בלחיצה אחת.</dd></div>
       <div><dt>האחרון ששורד</dt><dd>המטוס מבחוץ, בוטים שמתפזרים בצניחה וציוד בכל המפה.</dd></div>
-      <div><dt>מולטיפלייר הוגן</dt><dd>המפה הקטנה כבר לא מגלה איפה היריבים.</dd></div>
-      <div><dt>נסיעה וטיסה</dt><dd>הרבה פחות טשטוש, ורואים לאן נוסעים.</dd></div>
     </dl>
   </section>
 
@@ -194,7 +195,8 @@
       <ol>
         <li><strong>פותחים את הקישור</strong> שקיבלתם ממי שמארח את המשחק. אין חשבון ואין התקנה.</li>
         <li><strong>במחשב, ב־Chrome או ב־Edge.</strong> עם עכבר ומקלדת או עם שלט. שש רמות גרפיקה, גם למחשב חלש.</li>
-        <li><strong>בוחרים מערכה או מולטיפלייר.</strong> לפני הקרב הראשון יורדים כ־65 מגה, ובפעם הבאה כמעט כלום.</li>
+        <li><strong>בוחרים מערכה או מולטיפלייר.</strong> לפני הקרב הראשון יורדים כ־80 מגה, ובפעם הבאה כמעט כלום.</li>
+        <li><strong>מומלץ מגיל 16 ומעלה.</strong> יש במשחק אלימות מלחמתית ודם.</li>
       </ol>
       <a class="go only-here" data-play href="#enter" hidden>לשחק עכשיו</a>
     </div>
@@ -213,7 +215,9 @@
 
 <footer>
   <p class="by">פותח ע״י מתן כהן</p>
-  <p>הסיפור, המקומות והמיליציה בדיוניים. המשחק אינו מוצר רשמי של צה״ל ואינו קשור אליו.</p>
+  <p>הסיפור, המקומות והמיליציה בדיוניים, וכל דמיון לאנשים או לאירועים אמיתיים מקרי. אין קשר לצה״ל, למשרד הביטחון או לצבא או למדינה כלשהם. שמות של כלי נשק, רכבים ויצרנים שייכים לבעליהם ומופיעים לתיאור בלבד.</p>
+  <p>אלימות מלחמתית ודם, מומלץ מגיל 16. הקולות, התמונות המאוירות והסרטון נוצרו בעזרת בינה מלאכותית.</p>
+  <p><a href="legal.html">מידע משפטי ופרטיות</a> <a href="licenses.txt">רישיונות קוד</a></p>
 </footer>
 </body>
 </html>

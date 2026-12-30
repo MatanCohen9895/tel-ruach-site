@@ -48,6 +48,7 @@ ul, ol { list-style: none; padding: 0; }
 .film { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; background: #000; opacity: 0; transition: opacity .9s var(--out), overlay .9s allow-discrete, display .9s allow-discrete; }
 .film[open] { opacity: 1; transition-duration: 0s; }
 .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film-note { position: absolute; top: clamp(1.25rem, 4vh, 2.5rem); inset-inline-start: var(--pad); padding: .35rem 1rem; background: #0d1211b3; font-size: 1rem; }
 .film-bar { position: absolute; inset: auto var(--pad) clamp(1.5rem, 5vh, 3rem); display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; }
 .quiet { display: inline-flex; align-items: center; text-decoration: none; font: 600 1.05rem/1 Plex, sans-serif; color: var(--ink); background: #0d1211b3; border: 0; padding: .95rem 1.4rem; cursor: pointer; transition: background .2s; }
 .quiet:hover { background: var(--shade); }
@@ -248,3 +249,14 @@ footer .by { font: 700 1.75rem/1 Karantina, Plex, sans-serif; color: var(--ink);
   .row li:last-child :is(h3, p) { width: fit-content; margin-inline-start: auto; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .heli img { animation: none; } * { transition: none !important; } }
+
+/* Read, not watched: the legal page, and the small print by the film */
+.legal { max-width: 46rem; margin: 0 auto; padding: 2rem var(--pad) 6rem; }
+.legal h1 { margin: 3rem 0 1rem; font-size: clamp(3.25rem, 9vw, 5.5rem); }
+.legal h2 { margin: 3.5rem 0 1rem; font-size: clamp(2.25rem, 5vw, 3rem); }
+.legal h3 { margin: 1.75rem 0 .35rem; font-size: 1.75rem; }
+.legal p + p { margin-top: .9rem; }
+.legal ul { list-style: disc; padding-inline-start: 1.25rem; display: grid; gap: .5rem; }
+:is(.legal, footer) a { text-underline-offset: .2em; }
+:is(.legal, footer) a:hover { color: var(--sun); }
+footer a + a { margin-inline-start: 1.5rem; }
