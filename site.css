@@ -40,13 +40,16 @@ ul, ol { list-style: none; padding: 0; }
 .moving .day { height: 340vh; }
 .moving .machines { height: 320vh; }
 .moving .ring { height: 850vh; }
+.moving .fight { height: 420vh; }
+.moving .glass { height: 380vh; }
+.moving .drop { height: 480vh; }
 
 /* The film before the page */
 .film { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; background: #000; opacity: 0; transition: opacity .9s var(--out), overlay .9s allow-discrete, display .9s allow-discrete; }
 .film[open] { opacity: 1; transition-duration: 0s; }
 .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .film-bar { position: absolute; inset: auto var(--pad) clamp(1.5rem, 5vh, 3rem); display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; }
-.quiet { font: 600 1.05rem/1 Plex, sans-serif; color: var(--ink); background: #0d1211b3; border: 0; padding: .95rem 1.4rem; cursor: pointer; transition: background .2s; }
+.quiet { display: inline-flex; align-items: center; text-decoration: none; font: 600 1.05rem/1 Plex, sans-serif; color: var(--ink); background: #0d1211b3; border: 0; padding: .95rem 1.4rem; cursor: pointer; transition: background .2s; }
 .quiet:hover { background: var(--shade); }
 .film .go { border: 0; cursor: pointer; }
 .film .quiet { margin-left: auto; }
@@ -96,6 +99,55 @@ html:not(.moving) .clock { display: none; }
 .art figcaption { margin-top: 1rem; }
 .art figcaption p { margin-top: .35rem; }
 
+/* The gun in his hands: a reload that turns with the wheel, and the first shot */
+.fight .stick { background: #15100c; }
+.reel :is(img, canvas) { width: 100%; height: 100%; object-fit: cover; }
+.moving .reel { position: absolute; inset: 0; }
+.moving .reel > * { position: absolute; inset: 0; object-position: 66% 50%; }
+.moving .reel .fire { visibility: hidden; }
+.moving .firing .fire { visibility: visible; animation: kick .42s var(--out); }
+@keyframes kick { from { transform: scale(1.09) translate(-1.2%, 1.6%) rotate(-.7deg); filter: brightness(2.1); } }
+.blood { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(ellipse at 0 45%, #7a0f0be0, #7a0f0b00 42%), radial-gradient(ellipse at 50% 50%, #5a0a0800 55%, #5a0a0899); }
+.fight-text { padding: var(--pad); display: grid; gap: 2.5rem; }
+.fight-text h2 { font-size: clamp(2.75rem, 4.4vw, 4.5rem); }
+.fight-text p { margin-top: 1.25rem; font-size: 1.25rem; }
+.moving .fight-text { position: absolute; inset: 0 auto 0 0; width: min(100%, 44rem); display: grid; align-items: end; padding: 7rem var(--pad) clamp(2.5rem, 9vh, 6rem); background: linear-gradient(to right, #0f0b08e6, #0f0b0800); }
+.moving .fight-text > div { grid-area: 1 / 1; max-width: 30rem; }
+.moving .load { display: grid; }
+.moving .beat { grid-area: 2 / 1; opacity: 0; transition: opacity .25s; }
+.moving .beat.on { opacity: 1; }
+.moving .hit, .moving .firing .load { visibility: hidden; }
+.moving .firing .hit { visibility: visible; }
+
+/* Pictures from the field */
+.field { padding: clamp(6rem, 13vw, 11rem) var(--pad); display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(2rem, 4vw, 4rem) clamp(1rem, 2vw, 2rem); align-items: end; }
+.field h2 { grid-column: 1 / 8; }
+.field-lead { grid-column: 8 / 13; font-size: 1.2rem; }
+.field img { width: 100%; height: auto; }
+.field figcaption { margin-top: .75rem; color: var(--dim); }
+.f-a { grid-column: 1 / 13; margin-inline: calc(var(--pad) * -1); }
+.f-a figcaption { padding-inline: var(--pad); }
+.f-b { grid-column: 1 / 8; }
+.f-c { grid-column: 8 / 13; }
+.f-d { grid-column: 1 / 6; }
+.f-e { grid-column: 6 / 13; }
+
+/* Through the field glasses */
+.zoom img { width: 100%; height: 100%; object-fit: cover; }
+.moving .zoom { position: absolute; inset: 0; }
+.moving .zoom img { position: absolute; inset: 0; will-change: transform; }
+.moving .zoom img + img { opacity: 0; }
+html:not(.moving) .zoom { display: grid; grid-template-columns: 1fr 1fr; }
+html:not(.moving) .zoom img:not(:first-child, :last-child), html:not(.moving) :is(.tubes, .power) { display: none; }
+.tubes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tubes path { fill: #060807; fill-rule: evenodd; }
+.power { position: absolute; z-index: 1; left: var(--pad); bottom: clamp(2rem, 7vh, 4.5rem); font: 700 clamp(4rem, 9vw, 8.5rem)/.8 Karantina, Plex, sans-serif; color: var(--sun); font-variant-numeric: tabular-nums; }
+.glass-text { padding: var(--pad); display: grid; gap: 2rem; }
+.glass-text p { margin-top: 1rem; font-size: 1.2rem; max-width: 24em; }
+.moving .glass-text { position: absolute; inset: auto 0 0; padding-top: 9rem; padding-bottom: clamp(2rem, 7vh, 4.5rem); background: linear-gradient(#06080700, #060807e0 60%); }
+.moving .glass-text div { grid-area: 1 / 1; align-self: end; }
+.moving .glass-text div + div { opacity: 0; }
+
 /* Machines, by size */
 .machines { background: var(--shade); }
 .machines .stick { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: 6.5rem 0 clamp(2rem, 7vh, 5rem); background: linear-gradient(#17201f 0 68%, #0f1514 68%); }
@@ -118,6 +170,14 @@ html:not(.moving) .clock { display: none; }
 .modes-big p { margin-top: .75rem; color: var(--dim); }
 .modes-rest { display: flex; flex-wrap: wrap; gap: .2em .75em; margin-top: clamp(3rem, 7vw, 6rem); font: 700 clamp(1.9rem, 3.6vw, 3.4rem)/1.1 Karantina, Plex, sans-serif; }
 .modes-rest li:nth-child(3n + 2) { color: var(--dim); }
+
+/* Out of the plane */
+.drop .stick { min-height: 100svh; }
+html:not(.moving) .drop .hours img:first-child { grid-column: 1 / 3; }
+.moving .steps { display: grid; }
+.moving .steps p { grid-area: 1 / 1; opacity: 0; transition: opacity .25s; }
+.moving .steps p.on { opacity: 1; }
+.steps p { font-size: 1.25rem; }
 
 /* The circle */
 .ring .stick { background: var(--night); }
@@ -144,6 +204,13 @@ html:not(.moving) .ring-open p { display: none; }
 .stop p { margin-top: .75rem; font-size: 1.25rem; }
 .stop.last .go { margin-top: 1.75rem; }
 
+/* What is new, on sand */
+.fresh { background: var(--sand); color: var(--earth); padding: clamp(5rem, 11vw, 9rem) var(--pad); display: grid; grid-template-columns: 1fr 2fr; gap: 3rem clamp(2rem, 6vw, 6rem); }
+.fresh ::selection { background: var(--earth); color: var(--sand); }
+.fresh dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem clamp(2rem, 4vw, 4rem); }
+.fresh dt { font: 700 clamp(1.9rem, 2.6vw, 2.5rem)/.95 Karantina, Plex, sans-serif; }
+.fresh dd { margin: .5rem 0 0; max-width: 26em; }
+
 /* The way in */
 .enter { padding: clamp(5rem, 11vw, 9rem) var(--pad); display: grid; grid-template-columns: 1.6fr 1fr; gap: 4rem clamp(3rem, 8vw, 8rem); align-items: end; }
 .enter ol { margin-top: 2.5rem; display: grid; gap: 1.5rem; }
@@ -168,7 +235,12 @@ footer .by { font: 700 1.75rem/1 Karantina, Plex, sans-serif; color: var(--ink);
   .heli { left: 24%; top: 13%; width: 70vw; }
   .moving .day-text { grid-template-columns: 1fr; padding-top: 7rem; }
   .day-text .clock { grid-area: auto; font-size: 34vw; margin-bottom: 1rem; order: -1; }
-  .campaign, .enter, .modes-big { grid-template-columns: 1fr; }
+  .campaign, .enter, .modes-big, .fresh, .fresh dl, .field { grid-template-columns: 1fr; }
+  .field > * { grid-column: 1 !important; }
+  .moving .fight-text { inset: auto 0 0; width: 100%; padding: 8rem var(--pad) 2.5rem; background: linear-gradient(to top, #0f0b08f2 35%, #0f0b0800); }
+  .moving .reel > * { object-position: 70% 50%; }
+  .moving .beat { min-height: 3.2em; }
+  .power { bottom: auto; top: 5.5rem; }
   .campaign > * { grid-column: 1 !important; margin-top: 0 !important; }
   .art.wide { margin-inline: calc(var(--pad) * -1); }
   .art.wide figcaption { padding-inline: var(--pad); }

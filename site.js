@@ -27,8 +27,8 @@ $('[data-close]', film).addEventListener('click', () => film.close());
 again.hidden = false; again.addEventListener('click', () => { openFilm(); play(true); });
 if (!location.hash) { openFilm(); if (saving) waitForTouch(); else play(false); }
 
-const HOURS = [6.4, 12, 18.2, 23], METRES = 768 * 2;
-const hours = all('.hours img'), clock = $('.clock'), row = $('.row'), lane = $('.lane');
+const HOURS = [6.4, 12, 18.2, 23], METRES = 1792;
+const hours = all('.day .hours img'), clock = $('.day .clock'), row = $('.row'), lane = $('.lane');
 const hero = { back: $('.hero-back'), text: $('.hero-text'), heli: $('.heli'), front: $('.hero-front') };
 
 function heroAt(p) {
@@ -39,9 +39,12 @@ function heroAt(p) {
   hero.text.style.opacity = 1 - part(p, 0.45, 0.85);
 }
 
+/** Shows picture `i` of a pile, and `t` of the next one over it. */
+const fade = (pile, i, t) => pile.forEach((el, n) => { el.style.opacity = n <= i ? 1 : n === i + 1 ? t : 0; });
+
 function dayAt(p) {
   const at = clamp((p - 0.06) / 0.86) * (HOURS.length - 1), i = Math.min(HOURS.length - 2, Math.floor(at)), t = part(at - i, 0.25, 0.75);
-  hours.forEach((img, n) => { img.style.opacity = n <= i ? 1 : n === i + 1 ? t : 0; });
+  fade(hours, i, t);
   const h = lerp(HOURS[i], HOURS[i + 1], at - i), minutes = Math.round(h * 60);
   clock.textContent = `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 }
@@ -49,6 +52,45 @@ function dayAt(p) {
 function machinesAt(p) {
   // Reading goes to the left, so the row travels to the right.
   row.style.transform = `translateX(${Math.max(0, row.scrollWidth - lane.clientWidth) * clamp((p - 0.05) / 0.9)}px)`;
+}
+
+/* A reload, one picture for every bit of the way; then the shot. */
+const FRAMES = 34, FIRES = 0.7, gun = { stick: $('.fight .stick'), canvas: $('.fight canvas'), beats: all('.beat'), blood: $('.blood'), frames: [], shown: -1 };
+function loadFrames() {
+  gun.frames = Array.from({ length: FRAMES }, (_, i) => { const img = new Image(); img.onload = () => { gun.shown = -1; ask(); }; img.src = `img/reload/${String(i).padStart(2, '0')}.webp`; return img; });
+}
+function fightAt(p) {
+  const t = clamp((p - 0.04) / (FIRES - 0.08)), at = Math.round(t * (FRAMES - 1)), firing = p >= FIRES;
+  gun.stick.classList.toggle('firing', firing);
+  gun.beats.forEach((el, n) => el.classList.toggle('on', n === (t < 0.36 ? 0 : t < 0.7 ? 1 : 2)));
+  gun.blood.style.opacity = firing ? 0.85 * part(p, FIRES + 0.07, FIRES + 0.09) * (1 - part(p, 0.86, 0.97)) : 0;
+  // Until all have come, the nearest one before it that has.
+  let i = at; while (i > 0 && !gun.frames[i]?.naturalWidth) i--;
+  const img = gun.frames[i];
+  if (i === gun.shown || !img?.naturalWidth) return;
+  gun.shown = i; gun.canvas.width = img.naturalWidth; gun.canvas.height = img.naturalHeight; gun.canvas.getContext('2d').drawImage(img, 0, 0);
+}
+
+/* The glasses: every picture was taken at twice the power of the one before, so one grows into the next. */
+const POWERS = [1, 2, 4, 8, 16], glass = { imgs: all('.zoom img'), tubes: $('.tubes path'), power: $('.power'), text: all('.glass-text div') };
+function glassAt(p) {
+  const w = innerWidth, h = $('.glass .stick').clientHeight, up = part(p, 0.1, 0.24), power = 16 ** soft(clamp((p - 0.2) / 0.56));
+  glass.imgs.forEach((img, n) => { img.style.transform = `scale(${Math.max(1, power / POWERS[n])})`; img.style.opacity = n === 0 ? 1 : part(Math.log2(power / POWERS[n]), 0, 0.18); });
+  // Two round pictures that come down over the eyes.
+  const r = Math.min(h * 0.46, w * 0.47) * lerp(3.4, 1, up), dx = w > h ? r * 0.62 : 0, dy = Math.sqrt(r * r - dx * dx), x = w / 2, y = h * 0.48;
+  glass.tubes.setAttribute('d', `M0 0H${w}V${h}H0Z` + (dx ? `M${x} ${y - dy}A${r} ${r} 0 1 1 ${x} ${y + dy}A${r} ${r} 0 1 1 ${x} ${y - dy}Z` : `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`));
+  glass.power.textContent = `×${power.toFixed(1)}`; glass.power.style.opacity = up;
+  glass.text[0].style.opacity = 1 - part(p, 0.3, 0.4); glass.text[1].style.opacity = part(p, 0.74, 0.84);
+}
+
+/* Down from the plane. */
+const drop = { imgs: all('.drop .hours img'), steps: all('.steps p'), clock: $('.drop .clock') };
+function dropAt(p) {
+  const at = clamp(p) * drop.imgs.length, i = Math.min(drop.imgs.length - 1, Math.floor(at)), t = at - i;
+  fade(drop.imgs, i, part(t, 0.78, 1));
+  drop.imgs.forEach((img, n) => { img.style.transform = `scale(${1 + clamp((at - n + 0.25) / 1.25) * 0.16})`; });
+  drop.steps.forEach((el, n) => el.classList.toggle('on', n === Math.min(drop.steps.length - 1, Math.floor(at + 0.12))));
+  drop.clock.textContent = Math.round(lerp(230, 12, clamp((p - 0.36) / 0.62)));
 }
 
 /* The circle: closes on a place, opens onto it, and goes on to the next one. */
@@ -80,7 +122,7 @@ function ringAt(p) {
   });
 }
 
-const DO = { hero: heroAt, day: dayAt, machines: machinesAt, ring: ringAt };
+const DO = { hero: heroAt, day: dayAt, fight: fightAt, glass: glassAt, drop: dropAt, machines: machinesAt, ring: ringAt };
 const tracks = all('[data-track]').map((el) => ({ el, run: DO[el.dataset.track] }));
 let asked = false;
 function draw() {
@@ -97,6 +139,7 @@ if (!still) {
   document.documentElement.classList.add('moving');
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask);
   ask(); dust($('.dust'));
+  new IntersectionObserver(([e], seen) => { if (e.isIntersecting) { seen.disconnect(); loadFrames(); } }, { rootMargin: '200% 0px' }).observe($('.fight'));
 }
 
 /** Grains that drift with the wind of the helicopter; rests while the opening is out of sight. */
