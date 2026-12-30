@@ -132,6 +132,7 @@ html:not(.moving) .clock { display: none; }
 .f-c { grid-column: 8 / 13; }
 .f-d { grid-column: 1 / 6; }
 .f-e { grid-column: 6 / 13; }
+.f-f { grid-column: 1 / 13; }
 
 /* Through the field glasses */
 .zoom img { width: 100%; height: 100%; object-fit: cover; }

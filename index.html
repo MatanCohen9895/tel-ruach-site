@@ -12,8 +12,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131a19'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ff7355' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f0a94a'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/karantina-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/hero.webp" as="image">
-<link rel="stylesheet" href="site.css?v=1.7">
-<script src="site.js?v=1.7" defer></script>
+<link rel="stylesheet" href="site.css?v=1.8">
+<script src="site.js?v=1.8" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">לדלג לתוכן</a>
@@ -37,7 +37,7 @@
       <div class="hero-text">
         <h1>תל־רוח</h1>
         <p>משחק יריות בעולם פתוח שרץ בדפדפן. לא מתקינים כלום, פשוט נכנסים.</p>
-        <div class="hero-do"><a class="go" data-play href="#enter">איך נכנסים</a><button class="quiet" data-film hidden>לצפות בסרטון</button><a class="quiet" href="#fresh">מה חדש ב־1.7</a></div>
+        <div class="hero-do"><a class="go" data-play href="#enter">איך נכנסים</a><button class="quiet" data-film hidden>לצפות בסרטון</button><a class="quiet" href="#fresh">מה חדש ב־1.8</a></div>
       </div>
       <div class="heli" aria-hidden="true"><img src="img/peten.webp" alt="" width="1800" height="750"></div>
       <canvas class="dust" aria-hidden="true"></canvas>
@@ -95,6 +95,7 @@
     <figure class="f-c"><img src="img/door_gun.webp" width="1280" height="720" alt="מקלען יושב בדלת פתוחה של מסוק הובלה" loading="lazy"><figcaption>מקלע הדלת של הינשוף</figcaption></figure>
     <figure class="f-d"><img src="img/citadel.webp" width="1600" height="900" alt="חצר של מצודה עם חומות אבן, תותח ישן ומזרקה" loading="lazy"><figcaption>חצר המצודה</figcaption></figure>
     <figure class="f-e"><img src="img/sand.webp" width="1280" height="720" alt="מסוק קרב חונה בבסיס בתוך אובך של סופת חול" loading="lazy"><figcaption>הפתן, רגע לפני שהסופה סוגרת</figcaption></figure>
+    <figure class="f-f"><img src="img/prone.webp" width="1600" height="900" alt="מבט מגוף ראשון בשכיבה: שלושה לוחמים שוכבים בחול עם רובים מכוונים, ואויב באופק מול השקיעה" loading="lazy"><figcaption>שוכבים בשטח פתוח, ליד תחנת הכוח</figcaption></figure>
   </section>
 
   <section class="machines track" id="machines" data-track="machines">
@@ -176,16 +177,16 @@
   </section>
 
   <section class="fresh" id="fresh">
-    <h2>מה חדש ב־1.7</h2>
+    <h2>מה חדש ב־1.8</h2>
     <dl>
+      <div><dt>שכיבה וזחילה</dt><dd>מקש Z. קשה יותר לראות אתכם, והירי יציב יותר. גם הבוטים נשכבים.</dd></div>
+      <div><dt>האחרון ששורד</dt><dd>הבוטים נוחתים עם אקדח כמוכם, מחפשים נשק ומחליפים אותו בדרך.</dd></div>
       <div><dt>ירי מהרכבים</dt><dd>להבה, עשן, תרמילים ונותבים שמרגישים בהאמר, בטנק ובמסוק.</dd></div>
       <div><dt>שלדים שרופים</dt><dd>משאיות, מכליות וטנדרים חלודים ומפויחים, בכל המפה.</dd></div>
       <div><dt>טעינה עם אחוזים</dt><dd>רואים כמה ירד וכמה זמן נשאר.</dd></div>
-      <div><dt>טעינה</dt><dd>מחסניות נופלות, ידיים שדורכות, ובריח שמופעל אחרי כל ירייה ברובי הצלפים הידניים.</dd></div>
       <div><dt>פגיעות</dt><dd>יותר דם, מכת קת עם משקל, ודם על המסך בצד שממנו נפגעתם.</dd></div>
       <div><dt>משקפת</dt><dd>מקש K, הגדלה עד פי 16 ומד טווח.</dd></div>
       <div><dt>נשקים ב־1 עד 4</dt><dd>כל נשק שאתם נושאים, בלחיצה אחת.</dd></div>
-      <div><dt>האחרון ששורד</dt><dd>המטוס מבחוץ, בוטים שמתפזרים בצניחה וציוד בכל המפה.</dd></div>
     </dl>
   </section>
 
@@ -203,6 +204,7 @@
     <dl class="keys">
       <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>ללכת</dd></div>
       <div><dt><kbd>Shift</kbd></dt><dd>לרוץ</dd></div>
+      <div><dt><kbd>Z</kbd></dt><dd>לשכב ולזחול</dd></div>
       <div><dt><kbd>R</kbd></dt><dd>לטעון</dd></div>
       <div><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></dt><dd>להחליף נשק</dd></div>
       <div><dt><kbd>X</kbd></dt><dd>מכת קת</dd></div>
