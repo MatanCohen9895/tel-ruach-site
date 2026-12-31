@@ -7,6 +7,15 @@ Models, surfaces, skies and motion from Poly Haven, MakeHuman / MPFB, Quaternius
 OpenGameArt are used under CC0 1.0. Sound effects from the Sonniss GDC bundle are licensed
 for use inside the game only and may not be extracted or passed on.
 
+These models are used under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made lighter
+and regraded for the game:
+"Burned-out Cars" by Renafox, https://sketchfab.com/3d-models/701066df6b914fd08318524c7ccd96a7
+"Black Modern Sedan Scan Retopo" by vinrax, https://sketchfab.com/3d-models/9f6d72adcc1a40c0aed1cc9496d8e40b
+"Destroyed car" by arthur (Arthur_mf), https://sketchfab.com/3d-models/2964ff64db8646f1a61f3ef70092c041
+"BTR 80" by Brout (davidbroutian), https://sketchfab.com/3d-models/004c8509eb1e4aad8093eba9b4707e79
+"Red Brick Pile Rubble Debris" by SPACESCAN, https://sketchfab.com/3d-models/a61ea99ff8da40c8998741afb8a57a84
+"Low poly stone rubble pile" by Exploring Europe and Beyond, https://sketchfab.com/3d-models/d5603cfcc8d0427a912520077dbda3b4
+
 Ten of the weapon models (P90, MP7, MP5, SCAR 17, M16, AWP, M249, Desert Eagle, Beretta 92,
 Colt 1911) are by Vano - Forma, https://forma-vano-studio.vano30p.chatgpt.site, used with
 credit as the site asks.

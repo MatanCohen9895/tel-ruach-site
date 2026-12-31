@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131a19'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ff7355' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f0a94a'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/karantina-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/hero.webp" as="image">
-<link rel="stylesheet" href="site.css?v=1.9">
+<link rel="stylesheet" href="site.css?v=2.0">
 <script src="site.js?v=1.8.1" defer></script>
 </head>
 <body>
@@ -37,7 +37,7 @@
       <div class="hero-text">
         <h1>תל־רוח</h1>
         <p>משחק יריות בעולם פתוח שרץ בדפדפן. לא מתקינים כלום, פשוט נכנסים.</p>
-        <div class="hero-do"><a class="go" data-play href="#enter">איך נכנסים</a><button class="quiet" data-film hidden>לצפות בסרטון</button><a class="quiet" href="#fresh">מה חדש ב־1.9</a></div>
+        <div class="hero-do"><a class="go" data-play href="#enter">איך נכנסים</a><button class="quiet" data-film hidden>לצפות בסרטון</button><a class="quiet" href="#fresh">מה חדש ב־2.0</a></div>
       </div>
       <div class="heli" aria-hidden="true"><img src="img/peten.webp" alt="" width="1800" height="750"></div>
       <canvas class="dust" aria-hidden="true"></canvas>
@@ -177,18 +177,22 @@
   </section>
 
   <section class="fresh" id="fresh">
-    <h2>מה חדש ב־1.9</h2>
+    <h2>מה חדש ב־2.0</h2>
     <dl>
-      <div><dt>עשרה נשקים חדשים</dt><dd>תת־מקלעים, רובים, צלף, מקלע ואקדחים, בחנות ובמולטיפלייר. לרובם כוונת נקודה אדומה.</dd></div>
-      <div><dt>עד 40 בקרב אחד</dt><dd>בכיבוש, בפריצה ובאחרון ששורד. הקבוצות הקטנות גדלו ל־16, והמשימות המשותפות לשישה.</dd></div>
-      <div><dt>קרבות ארוכים</dt><dd>מחמש דקות ועד שעה, עם יעדי ניצחון שגדלים בהתאם.</dd></div>
-      <div><dt>שם לחדר</dt><dd>כותבים אותו כשפותחים, וכולם רואים אותו ברשימה.</dd></div>
-      <div><dt>מפה קטנה הוגנת</dt><dd>יריבים כבר לא מופיעים בה במולטיפלייר.</dd></div>
-      <div><dt>קירות שהם קירות</dt><dd>מגדלי מים, ערמות חול ואבנים כבר לא חלולים.</dd></div>
-      <div><dt>שכיבה וזחילה</dt><dd>מקש Z. קשה יותר לראות אתכם, והירי יציב יותר. גם הבוטים נשכבים.</dd></div>
-      <div><dt>האחרון ששורד</dt><dd>הבוטים נוחתים עם אקדח כמוכם, מחפשים נשק ומחליפים אותו בדרך.</dd></div>
+      <div><dt>רכבים שרופים מסריקות אמיתיות</dt><dd>מכוניות ונגמ״ש שנסרקו מרכבים אמיתיים, במקום המודלים הפשוטים.</dd></div>
+      <div><dt>חפצים בפירוט מלא</dt><dd>גנרטורים, סלעים, ארגזים ועוד יותר ממאה חפצים מקבלים את הצורה המקורית שלהם כשמתקרבים.</dd></div>
+      <div><dt>קירות עם עומק</dt><dd>באיכות אולטרה ומעלה רואים את האבנים בולטות ואת החריצים ביניהן.</dd></div>
+      <div><dt>איכות מקסימלית</dt><dd>כל המפה יורדת מראש, כ־600 מגה, והכול פתוח על הגבוה ביותר. לכרטיסי מסך חזקים.</dd></div>
+      <div><dt>חד יותר גם ברמות הנמוכות</dt><dd>משטחים מפורטים יותר ברמה הבינונית, וחפצים סרוקים ליד השחקן מהרמה הנמוכה ומעלה.</dd></div>
+      <div><dt>עשרה נשקים</dt><dd>תת־מקלעים, רובים, צלף, מקלע ואקדחים, בחנות ובמולטיפלייר.</dd></div>
+      <div><dt>עד 40 בקרב אחד</dt><dd>קרבות של עד שעה, וחדרים עם שם משלהם.</dd></div>
     </dl>
-    <ul class="arsenal" aria-label="הנשקים החדשים">
+    <ul class="arsenal wrecks" aria-label="הרכבים השרופים">
+      <li><img src="img/wreck_btr.webp" width="768" height="320" alt="" loading="lazy"><span>נגמ״ש נטוש</span></li>
+      <li><img src="img/wreck_estate.webp" width="768" height="320" alt="" loading="lazy"><span>סטיישן שרופה</span></li>
+      <li><img src="img/wreck_sedan.webp" width="768" height="320" alt="" loading="lazy"><span>מכונית שרופה</span></li>
+    </ul>
+    <ul class="arsenal" aria-label="הנשקים">
       <li><img src="img/guns/p90.webp" width="768" height="320" alt="" loading="lazy"><span>P90</span></li>
       <li><img src="img/guns/mp7.webp" width="768" height="320" alt="" loading="lazy"><span>MP7</span></li>
       <li><img src="img/guns/mp5.webp" width="768" height="320" alt="" loading="lazy"><span>MP5</span></li>
@@ -207,7 +211,7 @@
       <h2>איך נכנסים</h2>
       <ol>
         <li><strong>לוחצים במחשב על ״לשחק עכשיו״,</strong> או פותחים קישור שקיבלתם מחבר. אין חשבון ואין התקנה.</li>
-        <li><strong>במחשב, ב־Chrome או ב־Edge.</strong> עם עכבר ומקלדת או עם שלט. שש רמות גרפיקה, גם למחשב חלש.</li>
+        <li><strong>במחשב, ב־Chrome או ב־Edge.</strong> עם עכבר ומקלדת או עם שלט. שבע רמות גרפיקה, ממחשב חלש ועד כרטיס מסך חזק.</li>
         <li><strong>בוחרים מערכה או מולטיפלייר.</strong> לפני הקרב הראשון יורדים כ־80 מגה, ובפעם הבאה כמעט כלום.</li>
         <li><strong>מומלץ מגיל 16 ומעלה.</strong> יש במשחק אלימות מלחמתית ודם.</li>
       </ol>
