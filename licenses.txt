@@ -15,6 +15,23 @@ and regraded for the game:
 "BTR 80" by Brout (davidbroutian), https://sketchfab.com/3d-models/004c8509eb1e4aad8093eba9b4707e79
 "Red Brick Pile Rubble Debris" by SPACESCAN, https://sketchfab.com/3d-models/a61ea99ff8da40c8998741afb8a57a84
 "Low poly stone rubble pile" by Exploring Europe and Beyond, https://sketchfab.com/3d-models/d5603cfcc8d0427a912520077dbda3b4
+"Generic sedan 1983 - Low poly model" by Daniel Zhabotinsky, https://sketchfab.com/3d-models/eea2763894544966b76463b0923266c0
+"Japanese sedan '86 - Low poly model" by Daniel Zhabotinsky, https://sketchfab.com/3d-models/5c17c582ef9549798f694b660feea42a
+"Datsun 510 Bluebird wagon - Low poly model" by Daniel Zhabotinsky, https://sketchfab.com/3d-models/eea2291a90f04a4b860c9e74be14f2d6
+"City Compact '95 - Low poly model" by Daniel Zhabotinsky, https://sketchfab.com/3d-models/122a22d210234596ad23623588d0d166
+"Fiat  Punto mk2 - Low poly model" by Daniel Zhabotinsky, https://sketchfab.com/3d-models/f57b9138ff96450e8d359304b15fc3de
+"Generic Japan pickup - Low poly model" by Daniel Zhabotinsky, https://sketchfab.com/3d-models/ca1962844c344c048d5dd90d5750a610
+"Generic 90s light pickup - Low poly model" by Daniel Zhabotinsky, https://sketchfab.com/3d-models/6c48c94be8974dc7a5932f697c0ba68f
+"British van - Low poly model" by Daniel Zhabotinsky, https://sketchfab.com/3d-models/1c9a72bc6c77450194ad55c4b7ff7b5b
+"'90 Light Commercial Truck - Low poly model" by Daniel Zhabotinsky, https://sketchfab.com/3d-models/663a0953c038434a918cb85725c88ffa
+"Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital, https://sketchfab.com/3d-models/9846beef2c6b46caadc4a547a4dcd144
+"Game Ready Fruit Asset Pack" by Meerschaum Digital, https://sketchfab.com/3d-models/105da0b01b414fceb2feac631b0f64e8
+"Low-Poly Fruit Box Assets" by Bowen154, https://sketchfab.com/3d-models/9c66e47273b14057a1c6a646336cffda
+"Coffee Sack Group Asset" by ferofluid, https://sketchfab.com/3d-models/234e145cb2764c64a4a3122975c3d41a
+"Turkish Ramadan Pita Bread" by Necip, https://sketchfab.com/3d-models/7dae389231fc40158fb7628453f4278e
+"Watermelon" by Shahriar Shahrabi, https://sketchfab.com/3d-models/23428abd790b4df4b7506d653f563905
+"Watermelon fruit" by catafest, https://sketchfab.com/3d-models/f120452f84bf4e979139b106bf9f096c
+"Bread group - 3 Photoscaned breads" by gamewarming, https://sketchfab.com/3d-models/1b4d051f24b84b65b0f3343006bf0710
 
 Ten of the weapon models (P90, MP7, MP5, SCAR 17, M16, AWP, M249, Desert Eagle, Beretta 92,
 Colt 1911) are by Vano - Forma, https://forma-vano-studio.vano30p.chatgpt.site, used with
